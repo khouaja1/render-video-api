@@ -176,18 +176,18 @@ export async function renderLongformToFile(payload: unknown): Promise<RenderResu
   );
 
   await new Promise<void>((resolve, reject) => {
-    const proc = spawn(ffmpegPath, args);
+    const proc = spawn(ffmpegPath as string, args);
 
-    proc.stderr.on("data", (data) => {
+    proc.stderr.on("data", (data: Buffer) => {
       // eslint-disable-next-line no-console
       console.log("[ffmpeg]", data.toString());
     });
 
-    proc.on("error", (err) => {
+    proc.on("error", (err: Error) => {
       reject(err);
     });
 
-    proc.on("close", (code) => {
+    proc.on("close", (code: number | null) => {
       if (code === 0) {
         resolve();
       } else {

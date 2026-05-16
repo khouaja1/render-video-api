@@ -1,11 +1,12 @@
 import { prisma } from "../../db/client";
 import type { JobStatus } from "@prisma/client";
+import type { Prisma } from "@prisma/client";
 
 export async function createJob(userId: string, payload: unknown) {
   return prisma.job.create({
     data: {
       userId,
-      payload,
+      payload: payload as Prisma.InputJsonValue,
       status: "QUEUED",
       progress: 0,
     },
